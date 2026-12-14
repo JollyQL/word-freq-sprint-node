@@ -37,7 +37,8 @@ for (let i = 0; i <= n; i++) {
     h = (Math.imul(h, 31) + c) | 0;
   } else if (s >= 0) {
     const len = i - s;
-    let idx = ((h ^ (h >>> 16)) >>> 0) & mask;
+    // mask is a positive power-of-two-minus-one, so & mask is already >= 0.
+    let idx = (h ^ (h >>> 16)) & mask;
     for (;;) {
       const st = starts[idx];
       if (!st) {
@@ -58,7 +59,7 @@ for (let i = 0; i <= n; i++) {
           counts = new Int32Array(cap);
           for (let j = 0; j < oh.length; j++) {
             if (!os[j]) continue;
-            let x = ((oh[j] ^ (oh[j] >>> 16)) >>> 0) & mask;
+            let x = (oh[j] ^ (oh[j] >>> 16)) & mask;
             while (starts[x]) x = (x + 1) & mask;
             hashes[x] = oh[j];
             starts[x] = os[j];
